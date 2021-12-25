@@ -12,7 +12,11 @@ GET /song/:genre songs.SongChooseController.chooseSong(genre)
 
 ```scala
 package songs
-class SongChooseController @Inject()($: SongChooseFormatter, converter: PlayActionConverter, decoder: UrlDecodeUtils) extends InjectedController {
+class SongChooseController @Inject()(
+    $: SongChooseFormatter, 
+    converter: PlayActionConverter, 
+    decoder: UrlDecodeUtils,
+  ) extends InjectedController {
   // No parsing is done. This class exists to be routed to and receving HTTP parameters (REST or otherwise),
   // as well converting JSON values to Play actions via the `converter` helper class.
   def chooseSong(genre: String) = converter.ok($.chooseSong(decoder.decode(genre)))
