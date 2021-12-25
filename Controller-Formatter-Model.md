@@ -34,8 +34,8 @@ private object SongChooseFormatter {
   // Since Song is a backend class, there's no reason for it to know how to jsonify it self.
   private implicit object SongJsonable extends JsonWriteable[Song] {
     override def jsonify(a: Song) = ???
-  // Same here, Genre might not know how to parse itself, since the serializing and deserializing of
-  // outside of scope of this model
+  // Same here, Genre might not know how to parse itself, since serializing and deserializing
+  // is outside of scope of this model.
   def parseGenre(s: String): Genre = ???
 }
 
