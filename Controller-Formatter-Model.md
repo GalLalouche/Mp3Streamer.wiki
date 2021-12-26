@@ -41,7 +41,7 @@ private object SongChooseFormatter {
 
 private class SongChooseFormatter @Inject()($: SongChooserModel) {
   import SongChooseFormatter._
-  def chooseSong(genre: String): JsValue = $.chooseSong(parseGenre(genre)).jsonify
+  private def chooseSong(genre: String): JsValue = $.chooseSong(parseGenre(genre)).jsonify
 }
 ```
 
