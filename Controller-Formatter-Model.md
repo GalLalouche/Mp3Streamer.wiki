@@ -25,7 +25,7 @@ class SongChooseController @Inject()(
 
 ```scala
 package songs
-import play.api.libs.json.{Json, JsValue}
+import play.api.libs.json.JsValue
 
 import common.json.JsonWriteable
 import common.json.ToJsonableOps._
