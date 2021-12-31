@@ -1,6 +1,6 @@
 With the goal of minimizing coupling with Play (and the hopes of some day replacing it with a micro framework), controllers use a Model-Formatter-Controller pattern:
 
-1. Models are front-end agnostics, that is, they use backend models and classes, and in general be started individually from a `main` method.
+1. Models are front-end agnostics, that is, they use backend models and classes, and in general can be started individually from a `main` method.
 1. Formatters convert backend objects into JSON values (Play's JSON types, but those can be used as a standalone module). They are otherwise Play-agnostic, that is, they are usable regardless of the actual controller-router mechanism.
 1. Controllers are Play specific, and all inherit from `InjectedController`. They are a very thin wrapper on top of the Formatters, passing it raw/JSON values, and maybe handling a few Play specific bugs (such as encoding and decoding UTF-8s). They use `PlayActionConverter` to help convert JSON values to Play actions.
 
